@@ -358,128 +358,129 @@ function renderPage(projects) {
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero & Launch Showcase in the First Screen -->
   <main class="flex-1">
-    <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-slate-200/80 bg-gradient-to-b from-white via-slate-50 to-slate-100">
+    <section class="relative overflow-hidden pt-8 pb-12 border-b border-slate-200/80 bg-gradient-to-b from-white via-slate-50 to-slate-100">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-6">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Rattle Language & AI Product Launchpad
+        <!-- Compact Hero Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200/70">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Rattle Language & AI Product Launchpad
+            </div>
+            
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
+              Launch your <span class="text-emerald-600 underline decoration-emerald-300 decoration-wavy decoration-2">Rattle AI</span> products to the world.
+            </h1>
+
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Real-time feed of AI applications built with Rattle <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold underline decoration-emerald-300">syntax</a> & <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold underline decoration-emerald-300">language paradigms</a>. Publish once on <strong class="text-slate-900">that.dev</strong> — syndicate directly on <strong class="text-slate-900">rattle-ai.com</strong>.
+            </p>
+
+            <!-- Keywords pill cloud -->
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500">
+              <span class="text-slate-400 font-sans font-medium">Keywords:</span>
+              <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#docs</a>
+              <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#syntax</a>
+              <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#lang</a>
+              <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#language</a>
+              <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#ai-product</span>
+              <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#launch</span>
+            </div>
           </div>
-          
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-            Launch your <span class="text-emerald-600 underline decoration-emerald-300 decoration-wavy decoration-2">Rattle AI</span> products to the world.
-          </h1>
 
-          <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            Rattle delivers structured <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold underline decoration-emerald-300">syntax</a>, expressive <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold underline decoration-emerald-300">language paradigms</a>, and lightning-fast developer execution for AI applications. Ship your Rattle-powered project once — gain continuous visibility on both <strong class="text-slate-900">that.dev</strong> and <strong class="text-slate-900">rattle-ai.com</strong>.
-          </p>
-
-          <!-- Action buttons CTA -->
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors flex items-center gap-1.5">
-              <span>Rattle Playground & Learn</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
-            <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 shadow-2xs transition-colors flex items-center gap-1.5">
-              <span>Read Docs & Syntax</span>
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-          </div>
-
-          <!-- Dual Launch Callout -->
-          <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <!-- Dual Launch Callout & CTAs -->
+          <div class="w-full lg:w-96 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between shrink-0">
             <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs">
                 1&rarr;2
               </div>
-              <div class="text-xs sm:text-sm text-slate-700">
-                <span class="font-bold text-slate-900">One Publication, Dual Showcase:</span>
-                Register on <a href="https://that.dev" target="_blank" class="text-emerald-600 font-semibold underline">that.dev</a>, submit your project, and choose <code class="bg-slate-100 font-mono font-bold px-1 rounded text-slate-800">Rattle</code> under Tech Stacks. It immediately streams to both communities.
+              <div class="text-xs text-slate-700">
+                <span class="font-bold text-slate-900 block text-sm mb-0.5">Publish Once, Dual Feature</span>
+                Tag <code class="bg-slate-100 font-mono font-bold px-1 rounded text-slate-900 text-[11px]">Rattle</code> on that.dev to immediately showcase your tool here.
               </div>
             </div>
-            <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-900 text-white hover:bg-slate-800 transition-colors text-center">
-              Submit Project Now
+            
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+              <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors">
+                Submit Project
+              </a>
+              <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
+                Playground
+              </a>
+              <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl font-bold text-xs bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors">
+                Docs
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Above-the-fold Showcase Feed -->
+        <div id="projects" class="pt-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-4 border-b border-slate-200/90">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  Products Built with Rattle AI
+                </h2>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold font-mono">Live Launches</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Real software shipped by builders using Rattle syntax & tools. Featured live via that.dev.
+              </p>
+            </div>
+
+            <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5">
+              <span>List your project — free</span>
+              <span>&rarr;</span>
             </a>
           </div>
 
-          <!-- Keywords pill cloud -->
-          <div class="mt-6 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
-            <span class="text-slate-400 font-sans">Core keywords:</span>
-            <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#docs</a>
-            <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#syntax</a>
-            <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#lang</a>
-            <a href="https://that.dev/learn/rattle" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#language</a>
-            <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#ai-product</span>
-            <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#launch</span>
-          </div>
+          <!-- Feed Container -->
+          <ul class="flex flex-col gap-3">
+            ${projectListHtml}
+          </ul>
         </div>
 
       </div>
     </section>
 
-    <!-- Side Projects Section: Styled after that.dev -->
-    <section id="projects" class="py-12 md:py-16 max-w-6xl mx-auto px-4 sm:px-6">
-      
-      <!-- Section Header matching that.dev -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-200/90">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Products Built with Rattle AI
-            </h2>
+    <!-- How it works 3-Step Banner Section -->
+    <section class="py-12 bg-slate-900 text-white border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">How Dual-Publishing Works</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">Three steps to double your product's organic reach</h3>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">01</div>
+            <h4 class="font-bold text-base mt-3">Register on that.dev</h4>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Sign up with your developer credentials and access your builder dashboard.</p>
           </div>
-          <p class="text-sm text-slate-500 mt-1">
-            Real software shipped by builders using the Rattle language, syntax and tools. Live feed from that.dev registry.
-          </p>
+
+          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">02</div>
+            <h4 class="font-bold text-base mt-3">Tag Stack: Rattle</h4>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">In the "Tech Stacks" input of your project submission, type and select <span class="text-emerald-300 font-mono">Rattle</span>.</p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">03</div>
+            <h4 class="font-bold text-base mt-3">Instant Dual-Display</h4>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Your project is published to that.dev and dynamically syndicated on rattle-ai.com!</p>
+          </div>
         </div>
 
-        <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto text-xs font-semibold px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5">
-          <span>Get your project listed — free</span>
-          <span>&rarr;</span>
-        </a>
-      </div>
-
-      <!-- Feed Container -->
-      <ul class="flex flex-col gap-3">
-        ${projectListHtml}
-      </ul>
-
-      <!-- How it works 3-Step Banner -->
-      <div class="mt-16 bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-lg">
-        <div class="relative z-10 max-w-3xl">
-          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">How Dual-Publishing Works</span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">Three steps to double your product's organic reach</h3>
-          
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">01</div>
-              <h4 class="font-bold text-base mt-3">Register on that.dev</h4>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Sign up with your developer credentials and access your builder dashboard.</p>
-            </div>
-
-            <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">02</div>
-              <h4 class="font-bold text-base mt-3">Tag Stack: Rattle</h4>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">In the "Tech Stacks" input of your project submission, type and select <span class="text-emerald-300 font-mono">Rattle</span>.</p>
-            </div>
-
-            <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">03</div>
-              <h4 class="font-bold text-base mt-3">Instant Dual-Display</h4>
-              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Your project is published to that.dev and dynamically syndicated on rattle-ai.com!</p>
-            </div>
-          </div>
-
-          <div class="mt-8 flex items-center gap-4 flex-wrap">
-            <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">
-              Submit your project on that.dev &rarr;
-            </a>
-            <span class="text-xs text-slate-400">Zero approval delay &bull; 100% free for indie builders</span>
-          </div>
+        <div class="mt-6 flex items-center gap-4 flex-wrap">
+          <a href="https://that.dev/dash" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors">
+            Submit your project on that.dev &rarr;
+          </a>
+          <span class="text-xs text-slate-400">Zero approval delay &bull; 100% free for indie builders</span>
         </div>
       </div>
     </section>
