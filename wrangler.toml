@@ -1,0 +1,6 @@
+name = "rattle-ai"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+THAT_DEV_API = "https://that.dev/api/v1/projects.json"

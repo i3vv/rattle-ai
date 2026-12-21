@@ -1,0 +1,28 @@
+{
+  "name": "rattle-ai",
+  "version": "1.0.0",
+  "description": "Showcase and launchpad for AI products built with Rattle - docs, syntax, lang, language, AI product launch",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/dev.js",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "rattle",
+    "rattle-ai",
+    "docs",
+    "syntax",
+    "lang",
+    "language",
+    "ai",
+    "product",
+    "project",
+    "launch"
+  ],
+  "author": "that.dev",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.114.17"
+  }
+}
