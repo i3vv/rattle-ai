@@ -311,7 +311,7 @@ function renderPage(projects) {
             ⚡
           </div>
           <div>
-            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Rattle<span class="text-emerald-600 font-black">.ai</span></span>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Rattle AI<span class="text-emerald-600 font-black">.com</span></span>
           </div>
         </a>
         <div class="hidden md:flex items-center gap-1 ml-6 text-xs text-slate-500 font-mono bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200/60">
