@@ -9,9 +9,7 @@ const server = http.createServer(async (req, res) => {
       headers: req.headers,
     });
 
-    const env = {
-      THAT_DEV_API: "https://that.dev/api/v1/projects.json"
-    };
+    const env = {};
 
     const workerRes = await worker.fetch(webReq, env, {});
 
