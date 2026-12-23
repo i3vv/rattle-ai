@@ -1,583 +1,456 @@
-const DUMMY_PROJECTS = [
-  {
-    slug: "rattle-prompt-studio",
-    title: "Rattle Prompt Studio",
-    tagline: "Visual prompt engineering, grammar validator & pipeline debugger for Rattle AI models.",
-    url: "#rattle-prompt-studio",
-    github_url: "https://github.com",
-    category: "dev_tool",
-    category_label: "Dev Tool",
-    pricing_model: "free",
-    pricing_label: "Free",
-    badge_text: "Trending #1",
-    featured: true,
-    upvotes_count: 88,
-    published_at: "2026-12-20T10:00:00Z",
-    icon_url: "",
-    stack: ["Rattle AI", "Syntax", "Prompt Engineering", "LLM Runtime"],
-    maker: {
-      handle: "jian",
-      name: "Zhang Jian",
-      role: "Rattle AI Builder",
-      bio: "Crafting modern Rattle language tools and AI twin runtimes.",
-      avatar_url: "",
-      url: "#jian"
-    }
-  },
-  {
-    slug: "syntax-agent",
-    title: "Rattle Syntax Agent",
-    tagline: "Autonomous Rattle AI syntax parser, static analysis & real-time documentation generator.",
-    url: "#syntax-agent",
-    github_url: "https://github.com",
-    category: "ai",
-    category_label: "AI Language",
-    pricing_model: "freemium",
-    pricing_label: "Freemium",
-    badge_text: "Featured",
-    featured: true,
-    upvotes_count: 64,
-    published_at: "2026-12-18T14:30:00Z",
-    icon_url: "",
-    stack: ["Rattle AI", "Compiler", "Language Docs", "Syntax"],
-    maker: {
-      handle: "alex-compiler",
-      name: "Alex Rivera",
-      role: "Rattle Language Engineer",
-      bio: "Building next-gen Rattle language parsers and domain-specific AI runtimes.",
-      avatar_url: "",
-      url: "#alex-compiler"
-    }
-  },
-  {
-    slug: "rattle-flow",
-    title: "RattleFlow Orchestrator",
-    tagline: "High-throughput async DAG execution runtime for multi-agent Rattle AI pipelines on Cloudflare Workers.",
-    url: "#rattle-flow",
-    github_url: "https://github.com",
-    category: "framework",
-    category_label: "Framework",
-    pricing_model: "open_source",
-    pricing_label: "Open Source",
-    badge_text: "Popular",
-    featured: false,
-    upvotes_count: 51,
-    published_at: "2026-12-15T09:00:00Z",
-    icon_url: "",
-    stack: ["Rattle AI", "Agents", "Cloudflare Workers", "Workflow"],
-    maker: {
-      handle: "elena-core",
-      name: "Elena Rostova",
-      role: "Distributed AI Systems",
-      bio: "Engineering edge-first architectures and reactive Rattle AI pipelines.",
-      avatar_url: "",
-      url: "#elena-core"
-    }
-  },
-  {
-    slug: "is-bio",
-    title: "is.bio (Rattle AI Twin)",
-    tagline: "Autonomous personal AI digital twin runtime powered by Rattle AI prompt syntax and decision chains.",
-    url: "https://is.bio",
-    github_url: null,
-    category: "saas",
-    category_label: "SaaS",
-    pricing_model: "paid",
-    pricing_label: "Paid",
-    badge_text: "Live Demo",
-    featured: true,
-    upvotes_count: 42,
-    published_at: "2026-12-17T08:19:25Z",
-    icon_url: "",
-    stack: ["Rattle AI", "Digital Twin", "Full-stack", "Edge AI"],
-    maker: {
-      handle: "jian",
-      name: "Zhang Jian",
-      role: "Full-stack & AI Systems",
-      bio: "Architecting autonomous avatars with Rattle AI grammar.",
-      avatar_url: "",
-      url: "https://is.bio"
-    }
-  }
-];
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/healthz") {
-      return new Response("OK", { status: 200 });
-    }
-
-    if (url.pathname === "/api/projects") {
-      return new Response(JSON.stringify(DUMMY_PROJECTS), {
-        headers: { "Content-Type": "application/json; charset=utf-8" }
-      });
-    }
-
-    const html = renderPage(DUMMY_PROJECTS);
-
-    return new Response(html, {
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=60, s-maxage=300"
-      }
-    });
-  }
-};
+import { CATEGORIES, DIRECTORY_ITEMS } from './data/directory.js';
 
 function escapeHtml(str) {
-  if (!str) return "";
   return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-function renderProjectRow(project, rank) {
-  const iconHtml = project.icon_url
-    ? `<img src="${escapeHtml(project.icon_url)}" alt="${escapeHtml(project.title)}" width="56" height="56" loading="lazy" class="w-full h-full object-cover">`
-    : `<div class="w-full h-full flex items-center justify-center font-black text-xl text-emerald-600 bg-emerald-50">${escapeHtml(project.title.slice(0, 2).toUpperCase())}</div>`;
-
-  const badgeHtml = project.badge_text
-    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/90">${escapeHtml(project.badge_text)}</span>`
-    : "";
-
-  const pricingBadgeHtml = project.pricing_label
-    ? `<span class="px-2 py-0.5 rounded-full font-medium border bg-indigo-50 text-indigo-700 border-indigo-200/90">${escapeHtml(project.pricing_label)}</span>`
-    : "";
-
-  const categoryBadgeHtml = project.category_label
-    ? `<span class="px-2 py-0.5 rounded-full font-medium border bg-slate-100 text-slate-700 border-slate-200">${escapeHtml(project.category_label)}</span>`
-    : "";
-
-  const stacksHtml = (project.stack || []).slice(0, 4).map(st => `
-    <span class="px-2 py-0.5 rounded-md font-mono bg-slate-50 text-slate-600 border border-slate-200/80">
-      ${escapeHtml(st)}
-    </span>
-  `).join("");
-
-  const makerAvatar = project.maker?.avatar_url
-    ? `<img src="${escapeHtml(project.maker.avatar_url)}" alt="${escapeHtml(project.maker.name || 'Maker')}" width="38" height="38" loading="lazy" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0">`
-    : `<div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml((project.maker?.name || 'R').slice(0, 1))}</div>`;
-
-  const isExternalUrl = project.url && project.url.startsWith("http");
-  const targetAttr = isExternalUrl ? 'target="_blank" rel="noopener noreferrer"' : '';
-
-  return `
-    <li class="group list-row relative bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs hover:shadow-md hover:border-emerald-500/60 transition-all duration-150 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      
-      <!-- Left + Center: Rank + Logo + 3-Line Project Content -->
-      <div class="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-        <!-- Rank Indicator -->
-        <div class="shrink-0 flex items-center justify-center">
-          <div class="w-7 h-7 rounded-lg ${rank === 1 ? 'bg-amber-500 ring-amber-100' : (rank === 2 ? 'bg-slate-500 ring-slate-100' : 'bg-emerald-600 ring-emerald-100')} text-white font-extrabold text-xs flex items-center justify-center shadow-xs ring-2" title="Rank #${rank}">
-            ${rank}
-          </div>
-        </div>
-
-        <!-- Project Logo/Glyph -->
-        <a href="${escapeHtml(project.url || '#')}" ${targetAttr} class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border flex items-center justify-center shrink-0 overflow-hidden shadow-2xs group-hover:scale-105 transition-transform duration-200 bg-indigo-50 text-indigo-600 border-indigo-200/80" title="Visit ${escapeHtml(project.title)}">
-          ${iconHtml}
-        </a>
-
-        <!-- Middle 3-line info block -->
-        <div class="min-w-0 flex-1">
-          <!-- Line 1: Title + Direct Link Icon + Badge -->
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors truncate">
-              <a href="${escapeHtml(project.url || '#')}" ${targetAttr} class="hover:underline flex items-center gap-1.5">
-                ${escapeHtml(project.title)}
-                <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-            </h3>
-            ${badgeHtml}
-          </div>
-
-          <!-- Line 2: Tagline -->
-          <p class="text-xs sm:text-sm text-slate-600 line-clamp-1 mt-0.5 leading-snug">
-            ${escapeHtml(project.tagline)}
-          </p>
-
-          <!-- Line 3: Meta badges + Tech Stacks -->
-          <div class="flex items-center gap-2 mt-2 flex-wrap text-xs">
-            ${pricingBadgeHtml}
-            ${categoryBadgeHtml}
-            ${stacksHtml}
-            <span class="text-slate-400 flex items-center gap-1 font-mono pl-1 text-[11px]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              ${escapeHtml(project.upvotes_count || 0)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Area: Highlighted Maker Showcase + Upvote Action Button -->
-      <div class="flex items-center justify-between md:justify-end gap-3.5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
-        
-        <!-- Distinct Maker Profile Highlight Block -->
-        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50/80 border border-slate-200/70 max-w-[220px] sm:max-w-[260px]">
-          ${makerAvatar}
-          <div class="min-w-0 text-left leading-tight">
-            <div class="flex items-center gap-1">
-              <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(project.maker?.name || 'Builder')}</span>
-              <span class="text-[10px] font-mono text-slate-400 truncate">@${escapeHtml(project.maker?.handle || 'builder')}</span>
+function renderDirectoryCards(items) {
+  return items
+    .map(
+      (item) => `
+        <article
+          class="directory-card group bg-white rounded-2xl border border-slate-200/90 p-5 hover:border-emerald-400 hover:shadow-lg hover:shadow-emerald-500/5 transition-all flex flex-col justify-between"
+          data-category="${escapeHtml(item.category)}"
+          data-search="${escapeHtml((item.name + ' ' + item.description + ' ' + item.tags.join(' ')).toLowerCase())}"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <h3 class="font-bold text-slate-900 text-base leading-snug group-hover:text-emerald-700 transition-colors">
+                ${escapeHtml(item.name)}
+              </h3>
+              <span class="shrink-0 text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                ${escapeHtml(item.badge)}
+              </span>
             </div>
-            <div class="text-[10px] text-slate-500 font-medium truncate mt-0.5">${escapeHtml(project.maker?.role || 'Rattle Builder')}</div>
-            <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(project.maker?.bio || 'Building with Rattle AI')}</div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              ${escapeHtml(item.description)}
+            </p>
           </div>
-        </div>
-
-        <!-- Upvote Action Pill -->
-        <button type="button" class="flex flex-col items-center justify-center w-12 sm:w-14 py-2 sm:py-2.5 rounded-xl border border-slate-200/90 bg-white hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 text-slate-700 transition-all shadow-2xs group/vote shrink-0" title="Rattle AI Upvotes">
-          <svg class="w-3.5 h-3.5 text-slate-400 group-hover/vote:text-emerald-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
-          </svg>
-          <span class="font-bold text-xs sm:text-sm font-mono mt-0.5 text-slate-800 group-hover/vote:text-emerald-700">
-            ${escapeHtml(project.upvotes_count || 0)}
-          </span>
-        </button>
-      </div>
-    </li>
-  `;
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags
+                .slice(0, 3)
+                .map(
+                  (tag) =>
+                    `<span class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(tag)}</span>`
+                )
+                .join('')}
+            </div>
+            <a
+              href="${escapeHtml(item.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+            >
+              Visit <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      `
+    )
+    .join('');
 }
 
-function renderPage(projects) {
-  const projectListHtml = projects.map((p, idx) => renderProjectRow(p, idx + 1)).join("\n");
+function renderHtml() {
+  const categoryTabs = CATEGORIES.map(
+    (cat, idx) => `
+      <button
+        type="button"
+        data-tab="${escapeHtml(cat.id)}"
+        class="tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+          idx === 0
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+        }"
+      >
+        ${escapeHtml(cat.label)}
+      </button>
+    `
+  ).join('');
+
+  const cardsHtml = renderDirectoryCards(DIRECTORY_ITEMS);
 
   return `<!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rattle AI — Docs, Syntax, Language & AI Product Launchpad</title>
-  <meta name="description" content="Rattle AI is the dedicated launchpad and showcase for products built with Rattle AI language, prompt syntax, and agent runtime.">
-  <meta name="keywords" content="Rattle AI, rattle ai, rattle, docs, syntax, lang, language, ai product, ai launchpad, prompt engineering, agent runtime">
-  
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rattle-ai.com/">
-  <meta property="og:title" content="Rattle AI — The AI Product & Syntax Language Launchpad">
-  <meta property="og:description" content="Discover AI products powered by Rattle AI. Explore Rattle AI syntax, docs, and production applications.">
-  <meta name="twitter:card" content="summary_large_image">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rattle AI — Independent Ecosystem, Tools &amp; Language Directory</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Rattle AI.com is the independent ecosystem hub for Anthropic's Rattle AI language (lang): curated tools, IDE extensions, open-source templates, and official docs at rattle.page." />
+  <meta name="keywords" content="Rattle AI, Anthropic Rattle, Rattle language, Rattle lang, Rattle AI docs, Rattle AI tools" />
+  <link rel="canonical" href="https://rattle-ai.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rattle AI — Independent Ecosystem, Tools &amp; Language Directory" />
+  <meta property="og:description" content="The independent hub for Anthropic's Rattle AI language: curated tools, open-source templates, and official docs." />
+  <meta property="og:url" content="https://rattle-ai.com/" />
+  <meta property="og:site_name" content="Rattle-AI.com" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rattle AI — Independent Ecosystem &amp; Directory" />
+  <meta name="twitter:description" content="Curated directory for Anthropic's Rattle AI language: tools, IDE plugins, templates, and docs." />
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          }
-        }
-      }
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rattle AI",
+    "alternateName": "Rattle-AI.com",
+    "url": "https://rattle-ai.com/",
+    "description": "Independent ecosystem directory and hub for Anthropic's Rattle AI language.",
+    "sameAs": [
+      "https://rattle.page"
+    ]
+  }
   </script>
-  <style>
-    .code-glow {
-      box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.15);
-    }
-  </style>
 </head>
-<body class="min-h-full flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-slate-900">
 
-  <!-- Top Announcement Bar -->
-  <header class="border-b border-emerald-500/20 bg-emerald-950 text-emerald-200 text-xs py-2 px-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Rattle AI Ecosystem</span>
-        <span>The dedicated launchpad and syntax index for <strong class="text-white">Rattle AI</strong> products and agent pipelines.</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="#docs" class="text-emerald-300 hover:text-white underline font-semibold flex items-center gap-1">
-          Rattle AI Docs & Syntax &rarr;
-        </a>
-        <a href="#submit" class="text-white hover:text-emerald-300 underline font-semibold flex items-center gap-1">
-          Launch on Rattle AI &rarr;
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Navigation -->
-  <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="/" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm font-black text-lg">
-            ⚡
-          </div>
-          <div>
-            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Rattle AI<span class="text-emerald-600 font-black">.com</span></span>
-          </div>
-        </a>
-        <div class="hidden md:flex items-center gap-1 ml-6 text-xs text-slate-500 font-mono bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200/60">
-          <a href="#docs" class="hover:text-emerald-600 transition-colors">syntax</a> &bull; 
-          <a href="#docs" class="hover:text-emerald-600 transition-colors">language</a> &bull; 
-          <a href="#docs" class="hover:text-emerald-600 transition-colors">docs</a> &bull; 
-          <span>launchpad</span>
+  <!-- Sticky Navigation -->
+  <nav class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm font-black text-lg">
+          &#9889;
         </div>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">
+          Rattle-AI<span class="text-emerald-600 font-black">.com</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#directory" class="hover:text-slate-900 transition-colors">Directory</a>
+        <a href="#what-is-rattle" class="hover:text-slate-900 transition-colors">What is Rattle AI</a>
+        <a href="#community" class="hover:text-slate-900 transition-colors">Q&amp;A</a>
       </div>
 
-      <div class="flex items-center gap-3">
-        <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-slate-900 hidden sm:inline-block">
-          Rattle AI Showcase
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://rattle.page"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+        >
+          Rattle Docs <span aria-hidden="true">&#8599;</span>
         </a>
-        <a href="#docs" class="text-sm font-medium text-slate-600 hover:text-slate-900 hidden md:inline-flex items-center gap-1">
-          <span>Rattle AI Syntax</span>
-          <span class="text-[10px] px-1.5 py-0.2 font-mono font-bold rounded bg-emerald-100 text-emerald-800">Specs</span>
-        </a>
-        <a href="#docs" class="text-sm font-medium text-slate-600 hover:text-slate-900 hidden sm:inline-flex items-center gap-1">
-          <span>Docs</span>
-        </a>
-        <a href="#submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors">
-          <span>Launch on Rattle AI</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-          </svg>
-        </a>
+        <button
+          id="submit-tool-btn"
+          type="button"
+          class="inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors cursor-pointer"
+        >
+          Submit Tool
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero & Launch Showcase in the First Screen -->
-  <main class="flex-1">
-    <section class="relative overflow-hidden pt-8 pb-12 border-b border-slate-200/80 bg-gradient-to-b from-white via-slate-50 to-slate-100">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        
-        <!-- Compact Hero Header Focused 100% on Rattle AI -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200/70">
-          <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              The Official Rattle AI Product Launchpad
-            </div>
-            
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
-              Launch your <span class="text-emerald-600 underline decoration-emerald-300 decoration-wavy decoration-2">Rattle AI</span> products to the world.
-            </h1>
-
-            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-              The premier ecosystem for applications built with <strong class="text-slate-900">Rattle AI</strong>. From prompt syntax compilers to autonomous agent state machines, showcase your next-generation software on <strong class="text-emerald-700">rattle-ai.com</strong>.
-            </p>
-
-            <!-- Keywords pill cloud focused on Rattle AI -->
-            <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500">
-              <span class="text-slate-400 font-sans font-medium">Keywords:</span>
-              <a href="#docs" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#rattle-ai</a>
-              <a href="#docs" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#docs</a>
-              <a href="#docs" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#syntax</a>
-              <a href="#docs" class="bg-white hover:bg-slate-50 px-2 py-0.5 rounded border border-slate-200 hover:text-emerald-600">#language</a>
-              <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#ai-product</span>
-              <span class="bg-white px-2 py-0.5 rounded border border-slate-200">#launchpad</span>
-            </div>
-          </div>
-
-          <!-- Rattle AI Launchpad Callout & CTAs -->
-          <div class="w-full lg:w-96 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between shrink-0">
-            <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs">
-                ⚡
-              </div>
-              <div class="text-xs text-slate-700">
-                <span class="font-bold text-slate-900 block text-sm mb-0.5">Built with Rattle AI?</span>
-                Get your project indexed directly on the official <code class="bg-slate-100 font-mono font-bold px-1 rounded text-emerald-700 text-[11px]">Rattle AI</code> showcase.
-              </div>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
-              <a href="#submit" class="flex-1 text-center py-2 px-3 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors">
-                Submit Project
-              </a>
-              <a href="#docs" class="py-2 px-3 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
-                Syntax Specs
-              </a>
-              <a href="#docs" class="py-2 px-3 rounded-xl font-bold text-xs bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors">
-                Docs
-              </a>
-            </div>
-          </div>
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-5">
+          Anthropic Rattle Language &middot; Independent Hub
         </div>
+        <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.1]">
+          Rattle AI <span class="text-emerald-600">Ecosystem &amp; Directory</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          The independent hub for Anthropic&rsquo;s <strong>Rattle AI</strong> language (<code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">lang</code>): curated tools, IDE extensions, open-source agent templates, and direct links to official docs.
+        </p>
 
-        <!-- Above-the-fold Showcase Feed -->
-        <div id="projects" class="pt-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 mb-4 border-b border-slate-200/90">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                  Products Built with Rattle AI
-                </h2>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold font-mono">Live Launches</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                Real software, developer utilities & intelligent agents engineered with the Rattle AI language stack.
-              </p>
-            </div>
-
-            <a href="#submit" class="self-start sm:self-auto text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1.5">
-              <span>Submit Rattle AI Project</span>
-              <span>&rarr;</span>
-            </a>
+        <!-- Search + CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="directory-search"
+              type="search"
+              placeholder="Search Rattle AI tools, vscode, mcp, templates..."
+              class="w-full h-11 pl-4 pr-10 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+            />
           </div>
-
-          <!-- Feed Container -->
-          <ul class="flex flex-col gap-3">
-            ${projectListHtml}
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Why Rattle AI Section -->
-    <section class="py-12 bg-slate-900 text-white border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-3xl">
-          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">Rattle AI Ecosystem</span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">Why developers and AI creators build with Rattle AI</h3>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
-          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">01</div>
-            <h4 class="font-bold text-base mt-3">Declarative Rattle AI Syntax</h4>
-            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Engineered specifically for LLMs and agent state-flows, cutting hallucination and simplifying pipeline code.</p>
-          </div>
-
-          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">02</div>
-            <h4 class="font-bold text-base mt-3">Sub-millisecond Edge Speed</h4>
-            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Runs natively on Cloudflare Workers and global edge nodes with instant TTFB and minimal compute footprints.</p>
-          </div>
-
-          <div class="bg-slate-800/80 border border-slate-700/80 p-5 rounded-2xl">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-sm flex items-center justify-center font-mono">03</div>
-            <h4 class="font-bold text-base mt-3">Instant Product Exposure</h4>
-            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Every Rattle AI project listed here reaches developers, founders, and potential customers looking for modern AI tools.</p>
-          </div>
-        </div>
-
-        <div id="submit" class="mt-8 p-6 bg-slate-800/50 rounded-2xl border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <h4 class="text-lg font-bold text-white">Have you built something with Rattle AI?</h4>
-            <p class="text-xs text-slate-300 mt-1">Get featured in the Rattle AI showcase feed with maximum search visibility.</p>
-          </div>
-          <a href="mailto:launch@rattle-ai.com?subject=Submit%20Rattle%20AI%20Project" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-colors shrink-0">
-            Submit Rattle AI Project &rarr;
+          <a
+            href="#directory"
+            class="h-11 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold inline-flex items-center justify-center transition-colors shrink-0"
+          >
+            Browse Directory
+          </a>
+          <a
+            href="https://rattle.page"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-semibold inline-flex items-center justify-center gap-1 transition-colors shrink-0"
+          >
+            Read Language Docs <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
+
+        <p class="mt-4 text-xs text-slate-400">
+          Independent community directory &middot; Not affiliated with Anthropic.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Directory Section -->
+    <section id="directory" class="py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">
+              Rattle AI Ecosystem Directory
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Curated resources, tooling, and starters for the Rattle language.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="category-tabs">
+            ${categoryTabs}
+          </div>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${cardsHtml}
+        </div>
+
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
+          <p class="text-sm font-semibold text-slate-700">No matching Rattle AI resources found.</p>
+          <p class="text-xs text-slate-500 mt-1">Try clearing your search or switching category tabs.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Docs & Syntax Section -->
-    <section id="docs" class="py-12 md:py-16 bg-white border-t border-slate-200">
+    <!-- What is Rattle AI Section -->
+    <section id="what-is-rattle" class="py-12 sm:py-16 bg-white border-t border-slate-200">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-mono font-semibold mb-4">
-            rattle-ai-syntax v1.0
-          </div>
+        <div class="max-w-2xl mb-10">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Rattle AI: Designed for Expressive Agent Orchestration
+            What is Rattle AI?
           </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Rattle AI simplifies complex prompt state machines, agent orchestrations, and multi-modal pipeline declarations into clean, readable syntax.
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            A quick overview of Anthropic&rsquo;s Rattle language and where to find technical documentation.
           </p>
         </div>
 
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <!-- Syntax sample card -->
-          <div class="rounded-2xl bg-slate-950 text-slate-100 p-5 font-mono text-xs border border-slate-800 shadow-xl overflow-x-auto">
-            <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
-              <span class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-                <span class="ml-2 font-bold text-slate-300">agent_pipeline.rattle</span>
-              </span>
-              <span class="text-[11px] bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-bold">RATTLE AI SYNTAX</span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
+            <div class="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider mb-2">
+              01 &middot; The Language (lang)
             </div>
-<pre class="leading-relaxed"><span class="text-slate-500">// Define an intelligent Rattle AI agent workflow</span>
-<span class="text-purple-400">agent</span> <span class="text-emerald-400">DocArchitect</span> {
-  <span class="text-purple-400">model</span>: <span class="text-amber-300">"claude-3-5-sonnet"</span>
-  <span class="text-purple-400">role</span>:  <span class="text-amber-300">"Parse Rattle AI syntax grammar and synthesize docs"</span>
-  
-  <span class="text-purple-400">pipeline</span>(<span class="text-blue-300">input</span>: <span class="text-teal-300">CodeStream</span>) -> <span class="text-teal-300">DocManifest</span> {
-    <span class="text-purple-400">guard</span> input.valid_rattle_syntax <span class="text-purple-400">else</span> <span class="text-rose-400">raise</span> <span class="text-teal-300">SyntaxError</span>
-    
-    <span class="text-blue-300">ast</span>  = <span class="text-emerald-400">rattle_ai</span>.<span class="text-blue-300">parse</span>(input)
-    <span class="text-blue-300">docs</span> = <span class="text-emerald-400">rattle_ai</span>.<span class="text-blue-300">generate</span>(ast, target: <span class="text-amber-300">"markdown"</span>)
-    
-    <span class="text-purple-400">yield</span> docs.<span class="text-blue-300">to_manifest</span>()
-  }
-}</pre>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">Declarative AI Orchestration</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Rattle is Anthropic&rsquo;s dedicated language for structuring agent workflows, tool calls, and prompt-as-code pipelines in clean, readable files.
+            </p>
           </div>
 
-          <!-- Feature cards -->
-          <div class="space-y-4">
-            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50">
-              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <span class="text-emerald-600 font-mono text-base">&bull;</span>
-                Rattle AI Grammar & Strong Typing
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Clean grammar explicitly engineered to be both human-readable and effortlessly emitted by LLMs without hallucinatory tokens.
-              </p>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
+            <div class="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider mb-2">
+              02 &middot; Why It Matters
             </div>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">Deterministic &amp; Model-Native</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              More reliable than freeform natural-language prompts and far leaner than glue code, with strict grammar validation built for both humans and LLMs.
+            </p>
+          </div>
 
-            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50">
-              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <span class="text-emerald-600 font-mono text-base">&bull;</span>
-                Cloudflare Workers & Edge Ready
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Zero cold starts, edge SSR, and direct integration with distributed runtime environments for high concurrency and sub-50ms TTFB.
+          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider mb-2">
+                03 &middot; Docs &amp; Syntax
+              </div>
+              <h3 class="font-bold text-slate-900 text-lg mb-2">Full Reference on rattle.page</h3>
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                Looking for syntax specs, language grammar, or API guides? All technical documentation is hosted on our sister site.
               </p>
             </div>
-
-            <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50">
-              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <span class="text-emerald-600 font-mono text-base">&bull;</span>
-                Rattle AI Launchpad & Discovery
-              </h4>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Dedicated search engine authority and ecosystem home for developers shipping production software on Rattle AI.
-              </p>
-            </div>
+            <a
+              href="https://rattle.page"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-900"
+            >
+              Go to rattle.page Docs <span aria-hidden="true">&#8599;</span>
+            </a>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- Phase 2 Q&A Coming Soon -->
+    <section id="community" class="py-10 bg-slate-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+            Phase 2 &middot; Coming Soon
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
+            Rattle AI Community Q&amp;A
+          </h2>
+          <p class="text-sm text-slate-300 mt-1 max-w-xl">
+            We are building a lightweight developer Q&amp;A forum for Rattle AI troubleshooting, showcases, and ecosystem discussions.
+          </p>
+        </div>
+        <a
+          href="mailto:zjloveztt@gmail.com?subject=Rattle%20AI%20Community%20Early%20Access"
+          class="shrink-0 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors"
+        >
+          Request Early Access
+        </a>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div>
-        <div class="flex items-center gap-2 text-white font-extrabold text-base">
-          <div class="w-6 h-6 rounded-lg bg-emerald-600 flex items-center justify-center text-xs">⚡</div>
-          Rattle AI
-        </div>
-        <p class="text-slate-500 mt-1">The official home & launchpad for Rattle AI language products.</p>
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">Rattle-AI.com</span>
+        <span>&middot;</span>
+        <span>Independent community hub. Not affiliated with Anthropic.</span>
       </div>
-
-      <div class="flex items-center gap-6 font-medium">
-        <a href="#projects" class="hover:text-emerald-400 transition-colors">Showcase</a>
-        <a href="#submit" class="hover:text-emerald-400 transition-colors">Submit Project</a>
-        <a href="#docs" class="hover:text-emerald-400 transition-colors">Syntax & Docs</a>
-        <a href="https://rattle-ai.com" class="text-emerald-400">rattle-ai.com</a>
-      </div>
-
-      <div class="text-slate-500">
-        &copy; ${new Date().getFullYear()} Rattle AI. Powered by Cloudflare Workers.
+      <div class="flex items-center gap-5">
+        <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 font-medium">
+          rattle.page (Docs)
+        </a>
+        <a href="#directory" class="hover:text-slate-900">Directory</a>
+        <a href="mailto:zjloveztt@gmail.com" class="hover:text-slate-900">Contact</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.directory-card');
+      const searchInput = document.getElementById('directory-search');
+      const emptyState = document.getElementById('empty-state');
+      let activeCategory = 'all';
+
+      function filterCards() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const text = card.getAttribute('data-search') || '';
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || text.includes(query);
+
+          if (matchesCat && matchesQuery) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.getAttribute('data-tab');
+          tabs.forEach((t) => {
+            t.className =
+              'tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900';
+          });
+          tab.className =
+            'tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm';
+          filterCards();
+        });
+      });
+
+      searchInput.addEventListener('input', filterCards);
+
+      const submitBtn = document.getElementById('submit-tool-btn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', async () => {
+          const email = 'zjloveztt@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          const originalText = submitBtn.textContent.trim();
+          submitBtn.textContent = 'Copied: ' + email;
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+          }, 2000);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>`;
 }
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/favicon.svg') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <path d="M36 10L16 36h14l-4 18 22-28H34l2-16z" fill="#ffffff"/>
+</svg>`;
+      return new Response(svg, {
+        headers: {
+          'content-type': 'image/svg+xml; charset=utf-8',
+          'cache-control': 'public, max-age=86400',
+        },
+      });
+    }
+
+    if (url.pathname === '/robots.txt') {
+      return new Response(
+        'User-agent: *\nAllow: /\nSitemap: https://rattle-ai.com/sitemap.xml\n',
+        { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
+      );
+    }
+
+    if (url.pathname === '/sitemap.xml') {
+      const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rattle-ai.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`;
+      return new Response(sitemap, {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+      });
+    }
+
+    return new Response(renderHtml(), {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  },
+};
