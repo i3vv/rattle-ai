@@ -43,8 +43,7 @@ function renderDirectoryCards(items) {
             </div>
             <a
               href="${escapeHtml(item.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
+              ${item.url.startsWith('/') ? '' : 'target="_blank" rel="noopener noreferrer"'}
               class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
             >
               Visit <span aria-hidden="true">&rarr;</span>
@@ -82,7 +81,7 @@ function renderHtml() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rattle AI — Independent Ecosystem, Tools &amp; Language Directory</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="description" content="Rattle AI.com is the independent ecosystem hub for Anthropic's Rattle AI language (lang): curated tools, IDE extensions, open-source templates, and official docs at rattle.page." />
+  <meta name="description" content="Rattle AI.com is the independent ecosystem hub for Anthropic's Rattle AI language (lang): curated tools, IDE extensions, open-source templates, and the full language docs at rattle-ai.com/docs." />
   <meta name="keywords" content="Rattle AI, Anthropic Rattle, Rattle language, Rattle lang, Rattle AI docs, Rattle AI tools" />
   <link rel="canonical" href="https://rattle-ai.com/" />
 
@@ -106,7 +105,7 @@ function renderHtml() {
     "url": "https://rattle-ai.com/",
     "description": "Independent ecosystem directory and hub for Anthropic's Rattle AI language.",
     "sameAs": [
-      "https://rattle.page"
+      "https://github.com/anthropics/rattle"
     ]
   }
   </script>
@@ -133,12 +132,10 @@ function renderHtml() {
 
       <div class="flex items-center gap-2.5">
         <a
-          href="https://rattle.page"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/docs/"
           class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
         >
-          Rattle Docs <span aria-hidden="true">&#8599;</span>
+          Rattle Docs <span aria-hidden="true">&rarr;</span>
         </a>
         <button
           id="submit-tool-btn"
@@ -182,12 +179,10 @@ function renderHtml() {
             Browse Directory
           </a>
           <a
-            href="https://rattle.page"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/docs/"
             class="h-11 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-semibold inline-flex items-center justify-center gap-1 transition-colors shrink-0"
           >
-            Read Language Docs <span aria-hidden="true">&#8599;</span>
+            Read Language Docs <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
@@ -265,18 +260,16 @@ function renderHtml() {
               <div class="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider mb-2">
                 03 &middot; Docs &amp; Syntax
               </div>
-              <h3 class="font-bold text-slate-900 text-lg mb-2">Full Reference on rattle.page</h3>
+              <h3 class="font-bold text-slate-900 text-lg mb-2">Full Language Reference</h3>
               <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                Looking for syntax specs, language grammar, or API guides? All technical documentation is hosted on our sister site.
+                Looking for syntax specs, language grammar, or API guides? All technical documentation now lives here under /docs.
               </p>
             </div>
             <a
-              href="https://rattle.page"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/docs/"
               class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-900"
             >
-              Go to rattle.page Docs <span aria-hidden="true">&#8599;</span>
+              Go to the Docs <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
@@ -316,8 +309,8 @@ function renderHtml() {
         <span>Independent community hub. Not affiliated with Anthropic.</span>
       </div>
       <div class="flex items-center gap-5">
-        <a href="https://rattle.page" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 font-medium">
-          rattle.page (Docs)
+        <a href="/docs/" class="hover:text-slate-900 font-medium">
+          Docs
         </a>
         <a href="#directory" class="hover:text-slate-900">Directory</a>
         <a href="mailto:zjloveztt@gmail.com" class="hover:text-slate-900">Contact</a>
@@ -403,7 +396,7 @@ function renderHtml() {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === '/favicon.svg') {
@@ -425,9 +418,21 @@ export default {
       });
     }
 
+    // Docs are static assets under /docs/ and are served before this Worker
+    // runs, so a /docs path reaching here has no matching file.
+    if (url.pathname === '/docs' || url.pathname.startsWith('/docs/')) {
+      const notFound = env?.ASSETS
+        ? await env.ASSETS.fetch(new URL('/docs/404.html', url))
+        : null;
+      return new Response(notFound?.ok ? notFound.body : 'Not Found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
+
     if (url.pathname === '/robots.txt') {
       return new Response(
-        'User-agent: *\nAllow: /\nSitemap: https://rattle-ai.com/sitemap.xml\n',
+        'User-agent: *\nAllow: /\nSitemap: https://rattle-ai.com/sitemap.xml\nSitemap: https://rattle-ai.com/docs/sitemap-index.xml\n',
         { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
       );
     }

@@ -9,11 +9,11 @@ export const CATEGORIES = [
 export const DIRECTORY_ITEMS = [
   {
     id: 'rattle-page-docs',
-    name: 'Rattle Language Docs (rattle.page)',
+    name: 'Rattle Language Docs',
     category: 'official',
     badge: 'Docs',
     description: 'Comprehensive syntax reference, language specification, and API guides for Anthropic Rattle AI.',
-    url: 'https://rattle.page',
+    url: '/docs/',
     tags: ['docs', 'syntax', 'language', 'spec'],
   },
   {
@@ -67,7 +67,7 @@ export const DIRECTORY_ITEMS = [
     category: 'learning',
     badge: 'Guide',
     description: 'Quickstart walkthrough covering Rattle lang fundamentals, agent blocks, and prompt-as-code.',
-    url: 'https://rattle.page',
+    url: '/docs/guides/quickstart/',
     tags: ['tutorial', 'quickstart', 'learn', 'lang'],
   },
   {
@@ -76,7 +76,7 @@ export const DIRECTORY_ITEMS = [
     category: 'learning',
     badge: 'Article',
     description: 'When to use Anthropic Rattle language for deterministic orchestration vs general-purpose Python.',
-    url: 'https://rattle.page',
+    url: '/docs/guides/faq/',
     tags: ['comparison', 'python', 'architecture'],
   },
 ];

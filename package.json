@@ -6,7 +6,8 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "node src/dev.js",
-    "deploy": "wrangler deploy"
+    "build": "npm --prefix docs-site run build",
+    "deploy": "npm run build && wrangler deploy"
   },
   "keywords": [
     "Rattle AI",
