@@ -23,9 +23,18 @@ export default defineConfig({
 			title: 'Rattle Docs',
 			description: 'Community documentation for the Rattle language: syntax, contracts and proofs, and standard library API reference.',
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/anthropics/rattle' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/docs' },
 			],
+			editLink: {
+				// Doc files live in rattle-ai.com/docs-site/src/content/docs/.
+				baseUrl:
+					'https://github.com/rattle-language/docs/edit/main/rattle-ai-com/docs-site/',
+			},
 			customCss: ['./src/styles/custom.css'],
+			components: {
+				EditLink: './src/overrides/EditLink.astro',
+				SocialIcons: './src/overrides/SocialIcons.astro',
+			},
 			sidebar: [
 				{
 					label: 'Getting Started',
