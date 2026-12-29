@@ -1,19 +1,17 @@
-# Rattle Docs (`rattle.page`)
-
-> **Moved:** the docs now live at <https://rattle-ai.com/docs/>, and their source is the docs-site/ folder of the rattle-ai.com project. This repository only deploys the Worker in worker/redirect.js, which 301-redirects every rattle.page URL to the matching page there. The src/ tree is kept as an archive.
+# Rattle Docs (`rattle-ai.com/docs`)
 
 > Community-driven, interactive API documentation, language syntax specifications, and practical recipes for the Rattle programming language.
 
-🌐 **Website**: [https://rattle.page](https://rattle.page)  
+🌐 **Website**: [https://rattle-ai.com/docs/](https://rattle-ai.com/docs/)  
 📦 **Upstream compiler (official)**: [https://github.com/anthropics/rattle](https://github.com/anthropics/rattle)
 
 ---
 
 ## 🎯 Architecture & Mission
 
-This repository contains the full static site generator source code for **[rattle.page](https://rattle.page)**, powered by [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
+This repository contains the full static site generator source code for **[rattle-ai.com/docs](https://rattle-ai.com/docs/)**, powered by [Astro](https://astro.build) and [Starlight](https://starlight.astro.build).
 
-- **`rattle.page`**: Dedicated to fast, lightweight, and searchable API references, syntax specs, standard library recipes, and idioms. Rattle is in a research preview: it is not maintained, does not accept contributions, and has not been security audited. There is no hosted sandbox or playground.
+- **`rattle-ai.com/docs`**: Dedicated to fast, lightweight, and searchable API references, syntax specs, standard library recipes, and idioms. Rattle is in a research preview: it is not maintained, does not accept contributions, and has not been security audited. There is no hosted sandbox or playground.
 
 ---
 
