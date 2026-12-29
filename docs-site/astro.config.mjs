@@ -26,9 +26,9 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/docs' },
 			],
 			editLink: {
-				// Doc files live in rattle-ai.com/docs-site/src/content/docs/.
+				// Doc files live at the root of rattle-language/docs (src/content/docs/).
 				baseUrl:
-					'https://github.com/rattle-language/docs/edit/main/rattle-ai-com/docs-site/',
+					'https://github.com/rattle-language/docs/edit/main/',
 			},
 			customCss: ['./src/styles/custom.css'],
 			components: {
