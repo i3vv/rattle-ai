@@ -1,4 +1,5 @@
 import { CATEGORIES, DIRECTORY_ITEMS } from './data/directory.js';
+import { FEATURED_APPS } from './data/apps.js';
 
 function escapeHtml(str) {
   return String(str)
@@ -43,7 +44,7 @@ function renderDirectoryCards(items) {
             </div>
             <a
               href="${escapeHtml(item.url)}"
-              ${item.url.startsWith('/') ? '' : 'target="_blank" rel="noopener noreferrer"'}
+              ${item.url.startsWith('/') ? '' : 'target="_blank" rel="nofollow noopener noreferrer"'}
               class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900"
             >
               Visit <span aria-hidden="true">&rarr;</span>
@@ -54,6 +55,18 @@ function renderDirectoryCards(items) {
     )
     .join('');
 }
+
+const APP_ITEMS = FEATURED_APPS.map((app, idx) => ({
+  id: `app-${idx + 1}`,
+  name: app.name,
+  category: 'apps',
+  badge: app.kind,
+  description: app.description,
+  url: app.url,
+  tags: [app.stars ? `\u2605 ${app.stars} on GitHub` : "editor's pick"],
+}));
+
+const ALL_ITEMS = [...DIRECTORY_ITEMS, ...APP_ITEMS];
 
 function renderHtml() {
   const categoryTabs = CATEGORIES.map(
@@ -72,7 +85,7 @@ function renderHtml() {
     `
   ).join('');
 
-  const cardsHtml = renderDirectoryCards(DIRECTORY_ITEMS);
+  const cardsHtml = renderDirectoryCards(ALL_ITEMS);
 
   return `<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -126,6 +139,7 @@ function renderHtml() {
 
       <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#directory" class="hover:text-slate-900 transition-colors">Directory</a>
+        <a href="#directory" data-open-tab="apps" class="hover:text-slate-900 transition-colors">Apps</a>
         <a href="#what-is-rattle" class="hover:text-slate-900 transition-colors">What is Rattle AI</a>
         <a href="#community" class="hover:text-slate-900 transition-colors">Q&amp;A</a>
       </div>
@@ -150,16 +164,13 @@ function renderHtml() {
 
   <!-- Hero Section -->
   <header class="relative overflow-hidden bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-semibold mb-5">
-          Anthropic Rattle Language &middot; Independent Hub
-        </div>
         <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.1]">
           Rattle AI <span class="text-emerald-600">Ecosystem &amp; Directory</span>
         </h1>
         <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-          The independent hub for Anthropic&rsquo;s <strong>Rattle AI</strong> language (<code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">lang</code>): curated tools, IDE extensions, open-source agent templates, and direct links to official docs.
+          The independent hub for Anthropic&rsquo;s <strong>Rattle AI</strong> language (<code class="font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">lang</code>): curated foundations, online playgrounds, community tools, open-source projects, and language docs.
         </p>
 
         <!-- Search + CTAs -->
@@ -168,7 +179,7 @@ function renderHtml() {
             <input
               id="directory-search"
               type="search"
-              placeholder="Search Rattle AI tools, vscode, mcp, templates..."
+              placeholder="Search Rattle foundation, playground, tools, docs..."
               class="w-full h-11 pl-4 pr-10 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
             />
           </div>
@@ -185,10 +196,6 @@ function renderHtml() {
             Read Language Docs <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
-
-        <p class="mt-4 text-xs text-slate-400">
-          Independent community directory &middot; Not affiliated with Anthropic.
-        </p>
       </div>
     </div>
   </header>
@@ -203,7 +210,7 @@ function renderHtml() {
               Rattle AI Ecosystem Directory
             </h2>
             <p class="text-sm text-slate-500 mt-1">
-              Curated resources, tooling, and starters for the Rattle language.
+              Curated resources, tooling, starters, and classic apps built with the Rattle language.
             </p>
           </div>
           <div class="flex flex-wrap gap-2" id="category-tabs">
@@ -229,8 +236,8 @@ function renderHtml() {
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             What is Rattle AI?
           </h2>
-          <p class="mt-2 text-sm sm:text-base text-slate-600">
-            A quick overview of Anthropic&rsquo;s Rattle language and where to find technical documentation.
+          <p class="mt-2 text-sm sm:text-base text-slate-600 whitespace-nowrap">
+            What Anthropic&rsquo;s Rattle language is, what people are building with it, and where to go deeper.
           </p>
         </div>
 
@@ -247,11 +254,11 @@ function renderHtml() {
 
           <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
             <div class="text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider mb-2">
-              02 &middot; Why It Matters
+              02 &middot; Built with Rattle
             </div>
-            <h3 class="font-bold text-slate-900 text-lg mb-2">Deterministic &amp; Model-Native</h3>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">Real Apps &amp; Tools</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              More reliable than freeform natural-language prompts and far leaner than glue code, with strict grammar validation built for both humans and LLMs.
+              People ship real things with Rattle: 3D modeling tools, market tickers, video generators, CAD apps, emulators, and even a ray tracer. The directory above curates the classics and points to the wider showcase.
             </p>
           </div>
 
@@ -262,7 +269,7 @@ function renderHtml() {
               </div>
               <h3 class="font-bold text-slate-900 text-lg mb-2">Full Language Reference</h3>
               <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                Looking for syntax specs, language grammar, or API guides? All technical documentation now lives here under /docs.
+                Syntax specs, language grammar, quickstart guides, and API references all live under /docs.
               </p>
             </div>
             <a
@@ -361,6 +368,13 @@ function renderHtml() {
           tab.className =
             'tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm';
           filterCards();
+        });
+      });
+
+      document.querySelectorAll('[data-open-tab]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const tab = document.querySelector('[data-tab="' + link.getAttribute('data-open-tab') + '"]');
+          if (tab) tab.click();
         });
       });
 
