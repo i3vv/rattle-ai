@@ -1,4 +1,4 @@
-import TOOLS_DATA from '../../data/tools.json' with { type: 'json' };
+import TOOLS_DATA from '../../data/tools.json';
 
 export const CATEGORIES = [
   { id: 'all', label: 'All' },

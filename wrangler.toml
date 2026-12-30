@@ -1,6 +1,8 @@
 name = "rattle-ai"
 main = "src/index.js"
 compatibility_date = "2024-01-01"
+workers_dev = false
+preview_urls = false
 
 # Starlight docs are built from docs-site/ into dist/docs and served at /docs/.
 # Requests that match no asset fall through to src/index.js.
