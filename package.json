@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "dev": "node src/dev.js",
+    "dev": "node --import \"data:text/javascript,import { register } from 'node:module'; import { pathToFileURL } from 'node:url'; register('./src/json-loader.mjs', pathToFileURL('./'));\" src/dev.js",
     "build": "npm --prefix docs-site run build",
     "deploy": "npm run build && wrangler deploy"
   },
