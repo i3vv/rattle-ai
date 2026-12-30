@@ -12,7 +12,7 @@ We actively encourage and welcome community submissions! If you've built an appl
 
 ### 🚀 One-Click Submission
 
-1. **[Click here to edit `data/tools.json` directly on GitHub](https://github.com/gazeldx/rattle-ai-com/edit/main/data/tools.json)**.
+1. **[Click here to edit `data/tools.json` directly on GitHub](https://github.com/rattle-language/rattle-ai/edit/main/data/tools.json)**.
 2. GitHub will automatically fork the repository and open the editor for you.
 3. Append your project item to the JSON array (see format below).
 4. Fill in the commit message and click **"Propose changes"** -> **"Create pull request"**.
@@ -50,12 +50,23 @@ Add an object with the following fields to `data/tools.json`:
 
 ---
 
+## 📚 Documentation Site (`docs-site/`)
+
+This repository also hosts the source for the Rattle language documentation at **[rattle-ai.com/docs](https://rattle-ai.com/docs)**.
+
+- Built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) from `docs-site/src/content/docs/`.
+- `npm run build` builds the docs into `dist/docs`, and `npm run deploy` publishes them to Cloudflare Workers at `/docs/*` alongside the homepage and directory.
+- Edit links in the docs point to `docs-site/src/content/docs/` in this repository on GitHub.
+- See [`docs-site/README.md`](./docs-site/README.md) for the docs-specific structure, editorial workflow, and upstream reference material.
+
+---
+
 ## 🛠 Local Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/gazeldx/rattle-ai-com.git
-cd rattle-ai-com
+git clone https://github.com/rattle-language/rattle-ai.git
+cd rattle-ai
 
 # Install dependencies
 npm install

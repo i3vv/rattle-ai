@@ -152,7 +152,7 @@ function renderHtml() {
           Rattle Docs <span aria-hidden="true">&rarr;</span>
         </a>
         <a
-          href="https://github.com/gazeldx/rattle-ai-com/edit/main/data/tools.json"
+          href="https://github.com/rattle-language/rattle-ai/edit/main/data/tools.json"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors"
@@ -243,7 +243,7 @@ function renderHtml() {
           </div>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <a
-              href="https://github.com/gazeldx/rattle-ai-com/edit/main/data/tools.json"
+              href="https://github.com/rattle-language/rattle-ai/edit/main/data/tools.json"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition-all"
@@ -252,7 +252,7 @@ function renderHtml() {
               <span>Edit on GitHub</span>
             </a>
             <a
-              href="https://github.com/gazeldx/rattle-ai-com"
+              href="https://github.com/rattle-language/rattle-ai"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm transition-all"
@@ -357,7 +357,7 @@ function renderHtml() {
         </a>
         <a href="#directory" class="hover:text-slate-900">Directory</a>
         <a
-          href="https://github.com/gazeldx/rattle-ai-com/edit/main/data/tools.json"
+          href="https://github.com/rattle-language/rattle-ai/edit/main/data/tools.json"
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-slate-900"
@@ -365,7 +365,7 @@ function renderHtml() {
           Submit Tool
         </a>
         <a
-          href="https://github.com/gazeldx/rattle-ai-com"
+          href="https://github.com/rattle-language/rattle-ai"
           target="_blank"
           rel="noopener noreferrer"
           class="hover:text-slate-900"

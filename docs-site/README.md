@@ -1,6 +1,8 @@
 # Rattle Docs (`rattle-ai.com/docs`)
 
 > Community-driven, interactive API documentation, language syntax specifications, and practical recipes for the Rattle programming language.
+>
+> This is the docs subsystem of the [`rattle-language/rattle-ai`](https://github.com/rattle-language/rattle-ai) repository and lives in its `docs-site/` directory.
 
 🌐 **Website**: [https://rattle-ai.com/docs/](https://rattle-ai.com/docs/)  
 📦 **Upstream compiler (official)**: [https://github.com/anthropics/rattle](https://github.com/anthropics/rattle)
@@ -46,8 +48,8 @@ This repository contains the full static site generator source code for **[rattl
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/rattle-language/docs.git
-   cd docs
+   git clone https://github.com/rattle-language/rattle-ai.git
+   cd rattle-ai/docs-site
    ```
 
 2. **Install dependencies:**

@@ -23,12 +23,12 @@ export default defineConfig({
 			title: 'Rattle Docs',
 			description: 'Community documentation for the Rattle language: syntax, contracts and proofs, and standard library API reference.',
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/docs' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/rattle-language/rattle-ai' },
 			],
 			editLink: {
-				// Doc files live at the root of rattle-language/docs (src/content/docs/).
+				// Doc files live in docs-site/src/content/docs/ of rattle-language/rattle-ai.
 				baseUrl:
-					'https://github.com/rattle-language/docs/edit/main/',
+					'https://github.com/rattle-language/rattle-ai/edit/main/docs-site/',
 			},
 			customCss: ['./src/styles/custom.css'],
 			components: {
