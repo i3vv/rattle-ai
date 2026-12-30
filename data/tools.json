@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rattle-page-docs",
+    "name": "Rattle Language Docs",
+    "category": "learning",
+    "badge": "Docs",
+    "description": "Comprehensive syntax reference, language specification, and API guides for Anthropic Rattle AI.",
+    "url": "/docs/",
+    "tags": ["docs", "syntax", "language", "spec"]
+  },
+  {
+    "id": "rattle-foundation",
+    "name": "Rattle Foundation",
+    "category": "learning",
+    "badge": "Foundation",
+    "description": "The foundation behind the Rattle programming language: formal verification, compiler releases, and specifications.",
+    "url": "https://rattlefoundation.org/",
+    "tags": ["foundation", "compiler", "spec", "verification"]
+  },
+  {
+    "id": "rattle-playground",
+    "name": "Rattle Playground",
+    "category": "learning",
+    "badge": "Online IDE",
+    "description": "Interactive browser sandbox to write, verify, and run Rattle code with immediate contract feedback — nothing to install.",
+    "url": "https://rattleplayground.dev/",
+    "tags": ["playground", "browser", "sandbox", "ide"]
+  },
+  {
+    "id": "rattle-news",
+    "name": "Rattle News",
+    "category": "ecosystem",
+    "badge": "News",
+    "description": "Daily digests, release updates, compiler benchmarks, and community project spotlights across the Rattle ecosystem.",
+    "url": "https://rattle.news/",
+    "tags": ["news", "updates", "community", "digest"]
+  },
+  {
+    "id": "open-rattle",
+    "name": "Open Rattle",
+    "category": "learning",
+    "badge": "Open Source",
+    "description": "Community fork of Rattle designed for AI coding agents, package index registry, and open-source contributions.",
+    "url": "https://openrattle.org/",
+    "tags": ["open-source", "compiler", "agents", "packages"]
+  },
+  {
+    "id": "rattle-apps",
+    "name": "Rattle Apps",
+    "category": "ecosystem",
+    "badge": "Showcase",
+    "description": "Directory of 400+ real-world applications, tools, and games built and formally proved with Rattle.",
+    "url": "https://rattleapps.com/",
+    "tags": ["apps", "showcase", "projects", "directory"]
+  },
+  {
+    "id": "made-with-rattle",
+    "name": "Made with Rattle",
+    "category": "ecosystem",
+    "badge": "Gallery",
+    "description": "Curated ledger of open-source programs and proofs built by developers exploring Anthropic Rattle.",
+    "url": "https://madewithrattle.com/",
+    "tags": ["showcase", "proofs", "community", "projects"]
+  },
+  {
+    "id": "anthropic-rattle-core",
+    "name": "Anthropic Rattle Core Repository",
+    "category": "learning",
+    "badge": "Core",
+    "description": "Official Anthropic Rattle research language runtime, compiler architecture, and proof engine.",
+    "url": "https://github.com/anthropics",
+    "tags": ["anthropic", "core", "runtime", "research"]
+  },
+  {
+    "id": "rattle-10min-guide",
+    "name": "Learn Rattle AI in 10 Minutes",
+    "category": "learning",
+    "badge": "Guide",
+    "description": "Quickstart walkthrough covering Rattle lang fundamentals, syntax contracts, and proof concepts.",
+    "url": "/docs/guides/quickstart/",
+    "tags": ["tutorial", "quickstart", "learn", "guide"]
+  },
+  {
+    "id": "rattle-vs-python",
+    "name": "Rattle AI Architecture FAQ",
+    "category": "learning",
+    "badge": "FAQ",
+    "description": "Deep-dive comparison on how Rattle language contracts, compiler guarantees, and verification operate.",
+    "url": "/docs/guides/faq/",
+    "tags": ["faq", "architecture", "verification", "rust"]
+  }
+]
